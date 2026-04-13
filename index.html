@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オンリーワンのメモリアルポット｜わくわくめもりあるぽっと</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans JP', sans-serif; color: #333; background: #fff; }
+.lp { max-width: 680px; margin: 0 auto; }
+
+.hero {
+  background: linear-gradient(160deg, #f5f0e8 0%, #ede3d4 100%);
+  padding: 56px 32px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(180,140,100,0.10);
+}
+.hero-badge {
+  display: inline-block;
+  background: #8B5E3C;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #4A2E10;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.hero-title span { color: #8B5E3C; }
+.hero-catch {
+  font-size: 14px;
+  color: #7A5A3A;
+  line-height: 1.9;
+  margin: 20px 0 32px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 300;
+}
+.hero-tag {
+  display: inline-block;
+  border: 1px solid #8B5E3C;
+  color: #8B5E3C;
+  font-size: 12px;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin: 4px;
+}
+
+.section {
+  padding: 48px 28px;
+  border-bottom: 1px solid #e8e0d4;
+}
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #8B5E3C;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #4A2E10;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.section-body {
+  font-size: 14px;
+  line-height: 2;
+  color: #555;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+.feature-card {
+  background: #faf6f0;
+  border: 1px solid #e0d0b8;
+  border-radius: 12px;
+  padding: 18px 16px;
+}
+.feature-icon { font-size: 22px; margin-bottom: 8px; }
+.feature-title { font-size: 13px; font-weight: 500; color: #4A2E10; margin-bottom: 6px; }
+.feature-desc { font-size: 12px; color: #777; line-height: 1.7; }
+
+.plan-card {
+  border: 1px solid #e0d0b8;
+  border-radius: 14px;
+  padding: 24px 20px;
+  margin-bottom: 16px;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.plan-card.featured { border: 2px solid #8B5E3C; }
+.plan-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: #8B5E3C;
+  color: #fff;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+.plan-name { font-size: 16px; font-weight: 500; color: #4A2E10; margin-bottom: 4px; }
+.plan-type { font-size: 12px; color: #8B5E3C; margin-bottom: 14px; }
+.plan-price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.plan-price-monitor { font-size: 26px; font-weight: 500; color: #4A2E10; }
+.plan-price-orig { font-size: 13px; color: #aaa; text-decoration: line-through; }
+.plan-off { background: #f5e8d8; color: #8B5E3C; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 500; }
+.plan-tax { font-size: 11px; color: #999; margin-bottom: 14px; }
+.plan-desc { font-size: 12px; color: #666; line-height: 1.8; background: #faf6f0; padding: 10px 14px; border-radius: 8px; }
+
+.monitor-box {
+  background: #faf6f0;
+  border: 1px solid #e0c8a0;
+  border-radius: 14px;
+  padding: 24px 22px;
+  margin-top: 8px;
+}
+.monitor-title { font-family: 'Noto Serif JP', serif; font-size: 18px; color: #4A2E10; margin-bottom: 6px; }
+.monitor-limit { font-size: 12px; color: #8B5E3C; margin-bottom: 16px; font-weight: 500; }
+.monitor-condition { font-size: 13px; color: #666; line-height: 2; list-style: none; }
+.monitor-condition li::before { content: '・'; color: #8B5E3C; }
+
+.cta-section {
+  background: linear-gradient(160deg, #4A2E10 0%, #6B3F1C 100%);
+  padding: 48px 28px;
+  text-align: center;
+}
+.cta-title { font-family: 'Noto Serif JP', serif; font-size: 20px; color: #f5e8d8; margin-bottom: 10px; line-height: 1.6; }
+.cta-sub { font-size: 13px; color: rgba(245,232,216,0.7); margin-bottom: 28px; line-height: 1.8; }
+.cta-btn {
+  display: inline-block;
+  background: #f5e8d8;
+  color: #4A2E10;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 16px 40px;
+  border-radius: 40px;
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+.cta-tel { font-size: 13px; color: rgba(245,232,216,0.8); margin-top: 8px; }
+.cta-tel a { color: #f5e8d8; text-decoration: none; }
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  color: #aaa;
+}
+</style>
+</head>
+<body>
+<div class="lp">
+
+  <div class="hero">
+    <div class="hero-badge">わくわく めもりあるぽっと</div>
+    <h1 class="hero-title">オンリーワンの<br><span>メモリアルポット</span></h1>
+    <p class="hero-catch">
+      いつか旅立つその日まで、<br>
+      あなたはどう生きていきたいですか。<br><br>
+      これからを生きるための「道しるべ」を、<br>
+      世界にひとつだけの器に刻みます。
+    </p>
+    <span class="hero-tag">手書き文字</span>
+    <span class="hero-tag">公認心理師監修</span>
+    <span class="hero-tag">6寸サイズ</span>
+  </div>
+
+  <div class="section">
+    <div class="section-label">CONCEPT</div>
+    <h2 class="section-title">終わりの器ではなく、<br>これからを生きる器</h2>
+    <p class="section-body">
+      お手元に届いたその日から、メモリアルポットは終わりの器ではなく、これからを生きるための道しるべです。<br><br>
+      ご自宅のインテリアとして飾り、日々目にするたびに未来の自分を思い描きます。毎年のお誕生日に、目標や夢を書き足しながら、わくわくする人生を描いてみませんか。
+    </p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✍️</div>
+        <div class="feature-title">手書きの温かみ</div>
+        <div class="feature-desc">職人が心を込めて一点一点手書きで文字を描きます</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏺</div>
+        <div class="feature-title">6寸サイズ</div>
+        <div class="feature-desc">高さ21cm・幅18cm。インテリアに馴染む存在感</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎁</div>
+        <div class="feature-title">収納袋つき</div>
+        <div class="feature-desc">ハンドメイドのオリジナル収納袋に入れてお届け</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-title">公認心理師監修</div>
+        <div class="feature-desc">松プランはあなたの人生に寄り添うことばを提案</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">PLANS</div>
+    <h2 class="section-title">3つのプランから<br>お選びください</h2>
+
+    <div class="plan-card">
+      <div class="plan-name">梅プラン</div>
+      <div class="plan-type">セミオーダー</div>
+      <div class="plan-price">
+        <span class="plan-price-monitor">¥12,500</span>
+        <span class="plan-price-orig">¥25,000</span>
+        <span class="plan-off">50%OFF</span>
+      </div>
+      <div class="plan-tax">税別・送料別</div>
+      <div class="plan-desc">ことばリストから選択＋おまかせ挿絵<br>感謝 / ありがとう / おかげさま / 私らしく / 心のまま / 日々是好日 / 今ある幸せ / 自分らしく / しあわせ日和 / ありのままで</div>
+    </div>
+
+    <div class="plan-card featured">
+      <div class="plan-badge">人気</div>
+      <div class="plan-name">竹プラン</div>
+      <div class="plan-type">リクエスト文字</div>
+      <div class="plan-price">
+        <span class="plan-price-monitor">¥16,500</span>
+        <span class="plan-price-orig">¥33,000</span>
+        <span class="plan-off">50%OFF</span>
+      </div>
+      <div class="plan-tax">税別・送料別</div>
+      <div class="plan-desc">20文字以内のことば＋おまかせ挿絵</div>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-name">松プラン</div>
+      <div class="plan-type">フルオーダー</div>
+      <div class="plan-price">
+        <span class="plan-price-monitor">¥25,000</span>
+        <span class="plan-price-orig">¥50,000</span>
+        <span class="plan-off">50%OFF</span>
+      </div>
+      <div class="plan-tax">税別・送料別</div>
+      <div class="plan-desc">公認心理師監修のアンケート記入後、ことばの提案＋おまかせ挿絵。「ことば」はこれまでを振り返り、これからの人生の背中を押すイメージです。</div>
+    </div>
+
+    <p style="font-size:12px; color:#999; margin-top:8px; line-height:1.8;">※お名前はすべてのプランでサービスで入れることができます</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">MONITOR</div>
+    <h2 class="section-title">初回限定<br>モニター募集中</h2>
+    <div class="monitor-box">
+      <div class="monitor-title">各プラン3名・合計9名限定</div>
+      <div class="monitor-limit">通常価格より50%OFF でご提供</div>
+      <p style="font-size:13px; color:#666; margin-bottom:10px;">モニターの条件</p>
+      <ul class="monitor-condition">
+        <li>メモリアルポットのSNS等への掲載</li>
+        <li>アンケート回答・スムーズなやりとり</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2 class="cta-title">スマホから1分で<br>応募できます</h2>
+    <p class="cta-sub">各プラン3名限定・残りわずかです。<br>お早めにどうぞ。</p>
+    <a href="tel:09077634319" class="cta-btn">今すぐ電話で問い合わせる</a>
+    <p class="cta-tel">📞 <a href="tel:09077634319">090-7763-4319</a></p>
+  </div>
+
+  <footer>
+    &copy; わくわくめもりあるぽっと
+  </footer>
+
+</div>
+</body>
+</html>
